@@ -1,0 +1,5 @@
+LangChain is a framework designed to simplify the creation of applications using large language models.
+A Vector Store is a specialized database that stores text as high-dimensional numerical vectors (embeddings).
+A Retriever is an interface that returns documents given an unstructured query. It does not need to store documents.
+Maximum Marginal Relevance (MMR) is a search algorithm that optimizes for both similarity to the query and diversity among the results.
+Hugging Face provides open-source machine learning models, including LLMs and embedding models.

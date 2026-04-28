@@ -1,0 +1,250 @@
+CHUNK QUALITY ANALYZER REPORT
+Configuration -> Chunk Size: 500, Chunk Overlap: 50
+============================================================
+
+=== PDF File | Splitter: RecursiveCharacter ===
+Total Chunks : 6
+Min Length   : 49 characters/tokens
+Max Length   : 454 characters/tokens
+Avg Length   : 373 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+Introduction to Text Splitting 
+ 
+Text splitting is a crucial preprocessing step in Retrieval -Augmented Generation 
+(RAG) pipelines. It ensures that long documents are broken into manageable chunks 
+that fit within a language model's context window. Without proper splitting, important 
+context may be lost or irrelevant information may be included. 
+ 
+The RecursiveCharacterTextSplitter is the most commonly used splitter because it
+[CHUNK 1 END]
+
+[CHUNK 2 START]
+attempts to preserve natural boundaries like paragraphs, sentences, and words. It 
+recursively tries different separators (e.g., " \n\n", " \n", " ", "") to keep chunks as 
+semantically intact as possible. This is especially useful for general text with varying 
+structure. 
+ 
+CharacterTextSplitter works by splitting on a fixed number of characters, regardless 
+of sentence or paragraph boundaries. It is simpler and faster, but may cut words or
+[CHUNK 2 END]
+
+[CHUNK 3 START]
+sentences awkwardly. Use it when you need strict length control and semantic 
+proximity is less important. 
+ 
+TokenTextSplitter splits based on the tokenizer used by a specific LLM (like GPT-4's 
+cl100k_base). This is the most accurate for ensuring chunks stay within model token 
+limits, but it is tokenizer-dependent and slightly slower. 
+ 
+Consider a paragraph that repeats: "The quick brown fox jumps over the lazy dog
+[CHUNK 3 END]
+
+============================================================
+
+=== MARKDOWN File | Splitter: RecursiveCharacter ===
+Total Chunks : 2
+Min Length   : 411 characters/tokens
+Max Length   : 463 characters/tokens
+Avg Length   : 437 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+# Text Splitting Strategy Comparison
+
+## Overview
+This Markdown document serves as a test file for chunk quality analysis. It includes headings, lists, and code examples.
+
+## Why Splitting Matters
+- **Context preservation** â€“ Avoid cutting in the middle of a sentence.
+- **Token efficiency** â€“ Don't waste tokens on repeated overlaps.
+- **Answer completeness** â€“ QA systems need relevant context together.
+[CHUNK 1 END]
+
+[CHUNK 2 START]
+## Example List
+1. RecursiveCharacterTextSplitter: respects `\n\n`, `\n`, ` `.
+2. CharacterTextSplitter: splits by fixed character length.
+3. TokenTextSplitter: splits by LLM token count.
+
+## Code Block Test
+```python
+def split_document(text, splitter, chunk_size, overlap):
+    chunks = splitter.split_text(text)
+    print(f"Total chunks: {len(chunks)}")
+    for i, chunk in enumerate(chunks[:3]):
+        print(f"Chunk {i+1}: {chunk[:50]}...")
+    return chunks
+[CHUNK 2 END]
+
+============================================================
+
+=== PDF File | Splitter: BasicCharacter ===
+Total Chunks : 6
+Min Length   : 49 characters/tokens
+Max Length   : 454 characters/tokens
+Avg Length   : 373 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+Introduction to Text Splitting 
+ 
+Text splitting is a crucial preprocessing step in Retrieval -Augmented Generation 
+(RAG) pipelines. It ensures that long documents are broken into manageable chunks 
+that fit within a language model's context window. Without proper splitting, important 
+context may be lost or irrelevant information may be included. 
+ 
+The RecursiveCharacterTextSplitter is the most commonly used splitter because it
+[CHUNK 1 END]
+
+[CHUNK 2 START]
+attempts to preserve natural boundaries like paragraphs, sentences, and words. It 
+recursively tries different separators (e.g., " \n\n", " \n", " ", "") to keep chunks as 
+semantically intact as possible. This is especially useful for general text with varying 
+structure. 
+ 
+CharacterTextSplitter works by splitting on a fixed number of characters, regardless 
+of sentence or paragraph boundaries. It is simpler and faster, but may cut words or
+[CHUNK 2 END]
+
+[CHUNK 3 START]
+sentences awkwardly. Use it when you need strict length control and semantic 
+proximity is less important. 
+ 
+TokenTextSplitter splits based on the tokenizer used by a specific LLM (like GPT-4's 
+cl100k_base). This is the most accurate for ensuring chunks stay within model token 
+limits, but it is tokenizer-dependent and slightly slower. 
+ 
+Consider a paragraph that repeats: "The quick brown fox jumps over the lazy dog
+[CHUNK 3 END]
+
+============================================================
+
+=== MARKDOWN File | Splitter: BasicCharacter ===
+Total Chunks : 2
+Min Length   : 383 characters/tokens
+Max Length   : 488 characters/tokens
+Avg Length   : 436 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+# Text Splitting Strategy Comparison
+## Overview
+This Markdown document serves as a test file for chunk quality analysis. It includes headings, lists, and code examples.
+## Why Splitting Matters
+- **Context preservation** â€“ Avoid cutting in the middle of a sentence.
+- **Token efficiency** â€“ Don't waste tokens on repeated overlaps.
+- **Answer completeness** â€“ QA systems need relevant context together.
+## Example List
+1. RecursiveCharacterTextSplitter: respects `\n\n`, `\n`, ` `.
+[CHUNK 1 END]
+
+[CHUNK 2 START]
+2. CharacterTextSplitter: splits by fixed character length.
+3. TokenTextSplitter: splits by LLM token count.
+## Code Block Test
+```python
+def split_document(text, splitter, chunk_size, overlap):
+    chunks = splitter.split_text(text)
+    print(f"Total chunks: {len(chunks)}")
+    for i, chunk in enumerate(chunks[:3]):
+        print(f"Chunk {i+1}: {chunk[:50]}...")
+    return chunks
+[CHUNK 2 END]
+
+============================================================
+
+=== PDF File | Splitter: Token ===
+Total Chunks : 2
+Min Length   : 322 characters/tokens
+Max Length   : 2141 characters/tokens
+Avg Length   : 1232 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+Introduction to Text Splitting 
+ 
+Text splitting is a crucial preprocessing step in Retrieval -Augmented Generation 
+(RAG) pipelines. It ensures that long documents are broken into manageable chunks 
+that fit within a language model's context window. Without proper splitting, important 
+context may be lost or irrelevant information may be included. 
+ 
+The RecursiveCharacterTextSplitter is the most commonly used splitter because it 
+attempts to preserve natural boundaries like paragraphs, sentences, and words. It 
+recursively tries different separators (e.g., " \n\n", " \n", " ", "") to keep chunks as 
+semantically intact as possible. This is especially useful for general text with varying 
+structure. 
+ 
+CharacterTextSplitter works by splitting on a fixed number of characters, regardless 
+of sentence or paragraph boundaries. It is simpler and faster, but may cut words or 
+sentences awkwardly. Use it when you need strict length control and semantic 
+proximity is less important. 
+ 
+TokenTextSplitter splits based on the tokenizer used by a specific LLM (like GPT-4's 
+cl100k_base). This is the most accurate for ensuring chunks stay within model token 
+limits, but it is tokenizer-dependent and slightly slower. 
+ 
+Consider a paragraph that repeats: "The quick brown fox jumps over the lazy dog 
+near the riverbank under the bright moonlight while the silent night watches." This 
+sentence helps test boundary handling. Another sentence: "Artificial intelligence 
+advances rapidly, transforming how we process and retrieve information from large 
+text corpora." 
+ 
+When choosing chunk_size, too small leads to loss of context, too large wastes tokens 
+or exceeds model limits. A typical chunk_size is 500 characters or 200 tokens. 
+Overlap prevents abrupt cutoff by carrying over a few sentences between chunks. For 
+example, if chunk_size=100 and overlap=20, the second chunk repeats the last 20 
+characters of the first chunk. This is critical for tasks like question answering where 
+an answer may span two chunks. 
+ 
+In this document, we will run experiments with chunk_size = 100 and overlap = 20 
+to clearly see the overlap
+[CHUNK 1 END]
+
+[CHUNK 2 START]
+ first chunk. This is critical for tasks like question answering where 
+an answer may span two chunks. 
+ 
+In this document, we will run experiments with chunk_size = 100 and overlap = 20 
+to clearly see the overlap effects. The goal is to visually identify which splitter 
+preserves meaning and which introduces artifacts.
+[CHUNK 2 END]
+
+============================================================
+
+=== MARKDOWN File | Splitter: Token ===
+Total Chunks : 1
+Min Length   : 876 characters/tokens
+Max Length   : 876 characters/tokens
+Avg Length   : 876 characters/tokens
+
+--- First 3 Chunks (Visualize Boundaries & Overlap) ---
+[CHUNK 1 START]
+# Text Splitting Strategy Comparison
+
+## Overview
+This Markdown document serves as a test file for chunk quality analysis. It includes headings, lists, and code examples.
+
+## Why Splitting Matters
+- **Context preservation** â€“ Avoid cutting in the middle of a sentence.
+- **Token efficiency** â€“ Don't waste tokens on repeated overlaps.
+- **Answer completeness** â€“ QA systems need relevant context together.
+
+## Example List
+1. RecursiveCharacterTextSplitter: respects `\n\n`, `\n`, ` `.
+2. CharacterTextSplitter: splits by fixed character length.
+3. TokenTextSplitter: splits by LLM token count.
+
+## Code Block Test
+```python
+def split_document(text, splitter, chunk_size, overlap):
+    chunks = splitter.split_text(text)
+    print(f"Total chunks: {len(chunks)}")
+    for i, chunk in enumerate(chunks[:3]):
+        print(f"Chunk {i+1}: {chunk[:50]}...")
+    return chunks
+[CHUNK 1 END]
+
+============================================================
+
